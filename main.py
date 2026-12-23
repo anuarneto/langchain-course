@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+# from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -30,14 +31,18 @@ In 2002, Musk became an American citizen and founded SpaceX, a space technology 
     )
 
     llm = ChatOpenAI(
-        model_name="gpt-6-luna",
-        temperature=1, # creative vs deterministic: 0 is most deterministic, 1 is most creative
+    # llm = ChatOllama(
+        model="gpt-6-luna",
+        reasoning_effort="none",
+        # model="gemma3:270m",
+        temperature=0, # creative vs deterministic: 0 is most deterministic, 1 is most creative
         # max_tokens=500,
     )
 
     chain = summary_prompt_template | llm
     llm_response = chain.invoke({"information": information})
     print("LLM Response:", llm_response.content)
+    print("LLM Response:", llm_response.usage_metadata)
 
 if __name__ == "__main__":
     main()
