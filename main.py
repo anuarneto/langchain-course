@@ -22,7 +22,7 @@ agent = create_agent(model=llm, tools=tools)
 
 def main():
     print("Hello from langchain-course!")
-    result = agent.invoke({"messages": HumanMessage(content="Search for three job postings for an AI engineer in LangChain, in the Bay Area, in LinkedIn, and to list all of their details")})
+    result = agent.invoke({"messages": HumanMessage(content="Search for three job postings for an AI engineer in LangChain, that are Remote positions and accept applications from anywhere, in LinkedIn, and to list all of their details")})
 
     print(f"Agent result: {result}")
 
